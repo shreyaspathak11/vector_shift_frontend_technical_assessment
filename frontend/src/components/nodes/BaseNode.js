@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Handle } from "reactflow";
-import { Settings, X } from "lucide-react";
+import { X, Minimize2, Maximize2 } from "lucide-react";
 
 import { useStore } from "../../store";
 
@@ -11,6 +11,7 @@ import { useStore } from "../../store";
 export const BaseNode = ({ id, title, description, icon: Icon, children, handles = [], className = "" }) => {
   const deleteNode = useStore((s) => s.deleteNode);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
 
   const handleDelete = (e) => {
     e.stopPropagation(); // Prevent node selection/drag start
@@ -19,6 +20,11 @@ export const BaseNode = ({ id, title, description, icon: Icon, children, handles
     } else {
       setIsConfirmingDelete(true);
     }
+  };
+
+  const handleToggleMinimize = (e) => {
+    e.stopPropagation(); // Avoid selecting the node while clicking this button
+    setIsMinimized(!isMinimized);
   };
 
   return (
@@ -37,10 +43,21 @@ export const BaseNode = ({ id, title, description, icon: Icon, children, handles
           <span className="node-title">{title}</span>
         </div>
         <div className="header-actions">
-          <Settings
-            size={14}
-            className="node-header-action"
-          />
+          {isMinimized ? (
+            <Maximize2
+              size={14}
+              className="node-header-action"
+              onClick={handleToggleMinimize}
+              title="Expand node"
+            />
+          ) : (
+            <Minimize2
+              size={14}
+              className="node-header-action"
+              onClick={handleToggleMinimize}
+              title="Minimize node"
+            />
+          )}
           <X
             size={14}
             className={`node-header-action ${isConfirmingDelete ? "delete-confirm" : ""}`}
@@ -50,14 +67,17 @@ export const BaseNode = ({ id, title, description, icon: Icon, children, handles
         </div>
       </div>
 
-      {description && (
-        <div className="node-description">
-          <p>{description}</p>
-        </div>
+      {!isMinimized && (
+        <>
+          {description && (
+            <div className="node-description">
+              <p>{description}</p>
+            </div>
+          )}
+          {/* Content of the node */}
+          <div className="node-content">{children}</div>
+        </>
       )}
-
-      {/* Content of the node */}
-      <div className="node-content">{children}</div>
 
       {/* Handles of the node */}
       {handles.map((handle, index) => (

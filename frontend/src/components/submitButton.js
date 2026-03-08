@@ -3,6 +3,7 @@
  */
 import { Send } from "lucide-react";
 import { useStore } from "../store";
+import { Button } from "../ui/Button";
 
 export const SubmitButton = () => {
   const { setNotification } = useStore();
@@ -52,17 +53,14 @@ export const SubmitButton = () => {
 
   return (
     <div className="submit-container">
-      <button
-        type="button"
+      <Button
         onClick={handleSubmit}
         className="submit-button"
+        icon={Send}
+        variant="primary"
       >
-        <Send
-          size={18}
-          className="submit-button-icon"
-        />
         Submit Pipeline
-      </button>
+      </Button>
     </div>
   );
 };
