@@ -5,10 +5,7 @@ import React, { forwardRef } from "react";
  */
 export const Textarea = forwardRef(({ label, value, onChange, onKeyDown, placeholder = "", rows = 2, decoration = null, children = null, className = "" }, ref) => {
   return (
-    <div
-      className={`node-input-group ${className}`}
-      style={{ position: "relative" }}
-    >
+    <div className={`node-input-group textarea-container ${className}`}>
       {label && <label>{label}</label>}
       <div className="input-with-tags">
         {decoration}
@@ -19,7 +16,7 @@ export const Textarea = forwardRef(({ label, value, onChange, onKeyDown, placeho
           onChange={onChange}
           onKeyDown={onKeyDown}
           rows={rows}
-          style={{ width: "100%", boxSizing: "border-box", resize: "none" }}
+          className="textarea-raw"
         />
       </div>
       {children}

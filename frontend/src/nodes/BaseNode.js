@@ -61,7 +61,7 @@ export const BaseNode = ({ id, title, icon: Icon, children, handles = [], classN
           position={handle.position}
           id={`${id}-${handle.id}`}
           style={handle.style}
-          className="node-handle"
+          className={`node-handle ${handle.className || ""}`}
         />
       ))}
     </div>

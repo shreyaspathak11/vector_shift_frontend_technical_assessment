@@ -128,7 +128,7 @@ export const CodeNode = ({ id, data }) => {
         variant="secondary"
         icon={Plus}
         onClick={addItem}
-        style={{ width: "100%", marginBottom: "16px", borderStyle: "dashed" }}
+        className="btn-full-dashed"
       >
         Add {view.slice(0, -1)}
       </Button>
