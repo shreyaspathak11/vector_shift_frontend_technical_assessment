@@ -4,17 +4,17 @@
 */
 import { useState, useRef, useCallback } from "react";
 import ReactFlow, { Controls, Background, MiniMap } from "reactflow";
-import { useStore } from "../store";
+import { useStore } from "../../store";
 import { shallow } from "zustand/shallow";
-import { InputNode } from "./nodes/inputNode";
-import { LLMNode } from "./nodes/llmNode";
-import { OutputNode } from "./nodes/outputNode";
-import { TextNode } from "./nodes/textNode";
-import { NoteNode } from "./nodes/noteNode";
-import { CodeNode } from "./nodes/codeNode";
-import { FilterNode } from "./nodes/filterNode";
-import { RequestNode } from "./nodes/requestNode";
-import { SortNode } from "./nodes/sortNode";
+import { InputNode } from "../nodes/inputNode";
+import { LLMNode } from "../nodes/llmNode";
+import { OutputNode } from "../nodes/outputNode";
+import { TextNode } from "../nodes/textNode";
+import { NoteNode } from "../nodes/noteNode";
+import { CodeNode } from "../nodes/codeNode";
+import { FilterNode } from "../nodes/filterNode";
+import { RequestNode } from "../nodes/requestNode";
+import { SortNode } from "../nodes/sortNode";
 import { PipelineEdge } from "./pipelineEdge";
 
 import "reactflow/dist/style.css";

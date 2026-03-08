@@ -1,5 +1,5 @@
-import { PipelineToolbar } from "./components/pipelineToolbar";
-import { PipelineUI } from "./components/pipelineUI";
+import { PipelineToolbar } from "./components/pipeline/pipelineToolbar";
+import { PipelineUI } from "./components/pipeline/pipelineUI";
 import { Notification } from "./ui/Notification";
 
 function App() {

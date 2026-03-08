@@ -2,7 +2,7 @@ import { useState } from "react";
 import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from "reactflow";
 import { X } from "lucide-react";
 
-import { useStore } from "../store";
+import { useStore } from "../../store";
 
 /**
  * PipelineEdge — a custom edge with a delete button in the middle.

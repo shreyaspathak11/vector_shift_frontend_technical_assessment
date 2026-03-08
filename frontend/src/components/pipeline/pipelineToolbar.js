@@ -1,6 +1,6 @@
 import { Play, Cpu, Send, Type, StickyNote, Code, Filter, Globe, ArrowDownAZ } from "lucide-react";
 import { PipelineNode } from "./pipelineNode";
-import { SubmitButton } from "./submitButton";
+import { SubmitButton } from "../submitButton";
 
 export const PipelineToolbar = () => {
   return (
