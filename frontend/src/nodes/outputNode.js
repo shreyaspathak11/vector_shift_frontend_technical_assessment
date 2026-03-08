@@ -1,47 +1,49 @@
-// outputNode.js
+import { useState, useEffect } from "react";
+import { Position } from "reactflow";
+import { Send } from "lucide-react";
 
-import { useState } from 'react';
-import { Handle, Position } from 'reactflow';
+import { BaseNode } from "./BaseNode";
+import { TextField } from "../ui/TextField";
+import { Select } from "../ui/Select";
+import { OUTPUT_TYPES } from "../constants/nodeConstants";
+import { useStore } from "../store";
 
+/**
+ * OutputNode — represents a pipeline data sink.
+ */
 export const OutputNode = ({ id, data }) => {
-  const [currName, setCurrName] = useState(data?.outputName || id.replace('customOutput-', 'output_'));
-  const [outputType, setOutputType] = useState(data.outputType || 'Text');
+  const [currName, setCurrName] = useState(data?.outputName || id.replace("customOutput-", "output_"));
+  const [outputType, setOutputType] = useState(data?.outputType || "Text");
 
-  const handleNameChange = (e) => {
-    setCurrName(e.target.value);
-  };
+  const updateNodeField = useStore((state) => state.updateNodeField);
 
-  const handleTypeChange = (e) => {
-    setOutputType(e.target.value);
-  };
+  // Keep the global store in sync so other nodes can read this name
+  useEffect(() => {
+    updateNodeField(id, "name", currName);
+  }, [id, currName, updateNodeField]);
+
+  const handles = [{ type: "target", position: Position.Left, id: "value" }];
 
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-value`}
+    <BaseNode
+      id={id}
+      title="Output"
+      icon={Send}
+      handles={handles}
+    >
+      <TextField
+        label="Name:"
+        value={currName}
+        onChange={(e) => setCurrName(e.target.value)}
+        placeholder="Enter name"
       />
-      <div>
-        <span>Output</span>
-      </div>
-      <div>
-        <label>
-          Name:
-          <input 
-            type="text" 
-            value={currName} 
-            onChange={handleNameChange} 
-          />
-        </label>
-        <label>
-          Type:
-          <select value={outputType} onChange={handleTypeChange}>
-            <option value="Text">Text</option>
-            <option value="File">Image</option>
-          </select>
-        </label>
-      </div>
-    </div>
+
+      <Select
+        label="Type:"
+        value={outputType}
+        onChange={(e) => setOutputType(e.target.value)}
+        options={OUTPUT_TYPES}
+      />
+    </BaseNode>
   );
-}
+};
