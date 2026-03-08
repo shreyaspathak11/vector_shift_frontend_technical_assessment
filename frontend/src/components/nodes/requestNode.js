@@ -3,9 +3,9 @@ import { Position } from "reactflow";
 import { Globe } from "lucide-react";
 
 import { BaseNode } from "./BaseNode";
-import { Textarea } from "../ui/Textarea";
-import { Select } from "../ui/Select";
-import { HTTP_METHODS } from "../constants/nodeConstants";
+import { Textarea } from "../../ui/Textarea";
+import { Select } from "../../ui/Select";
+import { HTTP_METHODS } from "../../constants/nodeConstants";
 
 /**
  * RequestNode — performs an outbound HTTP request.
@@ -23,6 +23,7 @@ export const RequestNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="HTTP Request"
+      description="Makes an outbound HTTP request."
       icon={Globe}
       handles={handles}
     >

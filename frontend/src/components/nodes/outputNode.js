@@ -3,10 +3,10 @@ import { Position } from "reactflow";
 import { Send } from "lucide-react";
 
 import { BaseNode } from "./BaseNode";
-import { TextField } from "../ui/TextField";
-import { Select } from "../ui/Select";
-import { OUTPUT_TYPES } from "../constants/nodeConstants";
-import { useStore } from "../store";
+import { TextField } from "../../ui/TextField";
+import { Select } from "../../ui/Select";
+import { OUTPUT_TYPES } from "../../constants/nodeConstants";
+import { useStore } from "../../store";
 
 /**
  * OutputNode — represents a pipeline data sink.
@@ -28,6 +28,7 @@ export const OutputNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Output"
+      description="Ends a data flow and captures the result."
       icon={Send}
       handles={handles}
     >

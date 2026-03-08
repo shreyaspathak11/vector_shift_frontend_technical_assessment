@@ -3,10 +3,10 @@ import { Position } from "reactflow";
 import { Play } from "lucide-react";
 
 import { BaseNode } from "./BaseNode";
-import { TextField } from "../ui/TextField";
-import { Select } from "../ui/Select";
-import { INPUT_TYPES } from "../constants/nodeConstants";
-import { useStore } from "../store";
+import { TextField } from "../../ui/TextField";
+import { Select } from "../../ui/Select";
+import { INPUT_TYPES } from "../../constants/nodeConstants";
+import { useStore } from "../../store";
 
 /**
  * InputNode — represents a pipeline data source.
@@ -29,6 +29,7 @@ export const InputNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Input"
+      description="Starts a data flow with an input value."
       icon={Play}
       handles={handles}
     >

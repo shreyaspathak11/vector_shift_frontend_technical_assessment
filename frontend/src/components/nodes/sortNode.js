@@ -3,8 +3,8 @@ import { Position } from "reactflow";
 import { ArrowDownAZ } from "lucide-react";
 
 import { BaseNode } from "./BaseNode";
-import { Select } from "../ui/Select";
-import { SORT_ORDERS } from "../constants/nodeConstants";
+import { Select } from "../../ui/Select";
+import { SORT_ORDERS } from "../../constants/nodeConstants";
 
 /**
  * SortNode — sorts an array of items in the specified order.
@@ -21,6 +21,7 @@ export const SortNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Sort"
+      description="Orders a list of data based on a key."
       icon={ArrowDownAZ}
       handles={handles}
     >

@@ -4,12 +4,12 @@ import { shallow } from "zustand/shallow";
 import { Type } from "lucide-react";
 
 import { BaseNode } from "./BaseNode";
-import { Dropdown } from "../ui/Dropdown";
-import { Pill } from "../ui/Pill";
-import { Textarea } from "../ui/Textarea";
-import { useDropdownNavigation } from "../hooks/useDropdownNavigation";
-import { useStore } from "../store";
-import { OUTPUT_ONLY_TYPES } from "../constants/nodeConstants";
+import { Dropdown } from "../../ui/Dropdown";
+import { Pill } from "../../ui/Pill";
+import { Textarea } from "../../ui/Textarea";
+import { useDropdownNavigation } from "../../hooks/useDropdownNavigation";
+import { useStore } from "../../store";
+import { OUTPUT_ONLY_TYPES } from "../../constants/nodeConstants";
 
 /**
  * TextNode — represents a text field that can reference other nodes.
@@ -121,6 +121,7 @@ export const TextNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Text"
+      description="Handles static text with dynamic variable support."
       icon={Type}
       handles={handles}
     >

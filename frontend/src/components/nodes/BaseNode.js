@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Handle } from "reactflow";
 import { Settings, X } from "lucide-react";
 
-import { useStore } from "../store";
+import { useStore } from "../../store";
 
 /**
  * BaseNode — shared layout for all pipeline nodes.
  ... contents ...
  */
-export const BaseNode = ({ id, title, icon: Icon, children, handles = [], className = "" }) => {
+export const BaseNode = ({ id, title, description, icon: Icon, children, handles = [], className = "" }) => {
   const deleteNode = useStore((s) => s.deleteNode);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
 
@@ -49,6 +49,12 @@ export const BaseNode = ({ id, title, icon: Icon, children, handles = [], classN
           />
         </div>
       </div>
+
+      {description && (
+        <div className="node-description">
+          <p>{description}</p>
+        </div>
+      )}
 
       {/* Content of the node */}
       <div className="node-content">{children}</div>

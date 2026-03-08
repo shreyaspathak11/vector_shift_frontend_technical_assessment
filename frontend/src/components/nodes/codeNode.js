@@ -2,12 +2,12 @@ import { useState, useMemo } from "react";
 import { Position } from "reactflow";
 import { Code, Plus, Trash2 } from "lucide-react";
 
-import { VARIABLE_TYPES } from "../constants/nodeConstants";
+import { VARIABLE_TYPES } from "../../constants/nodeConstants";
 import { BaseNode } from "./BaseNode";
-import { Select } from "../ui/Select";
-import { TextField } from "../ui/TextField";
-import { Textarea } from "../ui/Textarea";
-import { Button } from "../ui/Button";
+import { Select } from "../../ui/Select";
+import { TextField } from "../../ui/TextField";
+import { Textarea } from "../../ui/Textarea";
+import { Button } from "../../ui/Button";
 
 /**
  * CodeNode — simplified code execution node with dynamic inputs.
@@ -61,6 +61,7 @@ export const CodeNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Code Execution"
+      description="Executes custom code with dynamic I/O."
       icon={Code}
       handles={handles}
     >

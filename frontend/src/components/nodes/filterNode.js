@@ -20,6 +20,7 @@ export const FilterNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Filter"
+      description="Filters data based on a defined condition."
       icon={Filter}
       handles={handles}
     >
